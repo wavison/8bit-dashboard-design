@@ -12,7 +12,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 - [Dashboard](http://127.0.0.1:8000/examples/air-quality/index.html) displays eight sensor channels, selectable charts and 1-, 6- and 24-hour windows. Use the demo states to see how current, stale and unavailable readings look.
 - [Sensor Guide](http://127.0.0.1:8000/examples/air-quality/sensors.html) shows how longer explanations, source links and reference ranges fit the same design.
-- [Themed dashboard](http://127.0.0.1:8000/examples/themed-dashboard/index.html) is the same design as a reusable framework with six switchable themes: 8-bit, 90s (Amiga / Blockbuster), Cyberpunk, Fallout, Windows 95 and Windows XP. See [its README](examples/themed-dashboard/README.md) for the token system and how to add a theme.
+- [Themed dashboard](https://wavison.github.io/dashboard-designs/examples/themed-dashboard/) is the same design as a reusable framework with six switchable themes: 8-bit, 90s (Amiga / Blockbuster), Cyberpunk, Fallout, Windows 95 and Windows XP. See [its README](examples/themed-dashboard/README.md) for the token system and how to add a theme.
 
 ## The design
 

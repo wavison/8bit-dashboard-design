@@ -1,0 +1,298 @@
+/* ==========================================================================
+   THEMES
+   Each theme is a block of design tokens on html[data-theme="..."], followed by
+   a small "chrome" section for things tokens cannot express (bevels, title
+   bars, corner brackets, scanlines). dashboard.css reads the tokens only.
+
+   To add a theme: copy a block, rename the data-theme value, add it to the
+   THEMES list in dashboard.js, and add a paint function for the hero art.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Press Start";
+  src: url("./fonts/press-start-2p.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* ---- Token reference (all themes must define these) ----------------------
+   --bg            page background (any `background` shorthand)
+   --text, --muted body text, secondary text
+   --panel         panel / tile surface        --panel-hi  hover surface
+   --pressed       selected tile surface       --inset     meter track / sunken wells
+   --plot-bg       chart background            --grid      chart grid + axis lines
+   --edge          borders                     --bw        border width
+   --radius        corner radius               --shadow    panel drop shadow
+   --accent        primary highlight           --on-accent text on an accent fill
+   --warn / --bad  stale / unavailable status colours
+   --display       heading + reading font      --body      body font
+   --fs-body --fs-s --fs-h2 --fs-h1 --fs-val   type sizes
+   --hero-text --hero-shadow --text-glow       title treatments
+   --c0..--c7      per-channel accent colours
+   --line          chart trace: "step" or "line"
+   --glow          chart glow radius in px (0 = none)
+   ------------------------------------------------------------------------ */
+
+/* ======================================================================
+   1. 8-BIT  (the original dashboard-designs look)
+   ====================================================================== */
+html[data-theme="8bit"] {
+  color-scheme: dark;
+  --bg: radial-gradient(ellipse at 72% 0, #211735, transparent 58%), #101022;
+  --text: #f4edff; --muted: #aaa9cb;
+  --panel: #181932; --panel-hi: #262645; --pressed: #20243a; --inset: #2e2e50;
+  --plot-bg: #111229; --grid: #343454;
+  --edge: #3c3c61; --bw: 2px; --radius: 0; --shadow: 5px 5px 0 #0a0b19;
+  --accent: #79f8c6; --on-accent: #142b2b; --warn: #ffcc7d; --bad: #ff9aab;
+  --display: "Press Start", monospace; --body: "IBM Plex Mono", "Courier New", monospace;
+  --fs-body: 16px; --fs-s: 11px; --fs-h2: 13px; --fs-h1: clamp(29px, 5.3vw, 60px); --fs-val: clamp(12px, 1.6vw, 17px);
+  --h1-case: none; --h1-style: normal; --h1-spacing: -.035em;
+  --hero-text: #f4edff; --hero-shadow: 4px 4px #463465; --text-glow: none;
+  --c0: #79f8c6; --c1: #ffcc7d; --c2: #ff9aab; --c3: #9de1e4; --c4: #c4a8ff; --c5: #ff9d96; --c6: #a6ffe3; --c7: #b6d1ed;
+  --line: step; --glow: 0;
+}
+html[data-theme="8bit"] .hero-body::after {
+  background: repeating-linear-gradient(0deg, #100a1e33 0 1px, transparent 1px 4px);
+}
+html[data-theme="8bit"] .station-icon {
+  background: var(--accent);
+  clip-path: polygon(0 58%, 22% 58%, 22% 35%, 45% 35%, 45% 12%, 68% 12%, 68% 35%, 90% 35%, 90% 58%, 100% 58%, 100% 85%, 0 85%);
+}
+
+/* ======================================================================
+   2. 90s  (Amiga Workbench blue + Blockbuster ticket yellow)
+   ====================================================================== */
+html[data-theme="90s"] {
+  color-scheme: dark;
+  --bg: #0055aa;
+  --text: #ffffff; --muted: #b9d8ff;
+  --panel: #003d82; --panel-hi: #0a56a8; --pressed: #002c60; --inset: #001f46;
+  --plot-bg: #001f46; --grid: #1c5aa3;
+  --edge: #ffffff; --bw: 3px; --radius: 0; --shadow: 6px 6px 0 #000;
+  --accent: #ffd500; --on-accent: #000; --warn: #ff8800; --bad: #ff4488;
+  --display: "Arial Black", Impact, "Helvetica Neue", sans-serif; --body: "Trebuchet MS", Verdana, sans-serif;
+  --fs-body: 16px; --fs-s: 15px; --fs-h2: 17px; --fs-h1: clamp(36px, 7vw, 76px); --fs-val: 24px;
+  --h1-case: uppercase; --h1-style: italic; --h1-spacing: -.02em;
+  --hero-text: #ffffff; --hero-shadow: 4px 4px 0 #000; --text-glow: none;
+  --c0: #ffd500; --c1: #ff8800; --c2: #ffffff; --c3: #00ccff; --c4: #ff4488; --c5: #88ff00; --c6: #cc66ff; --c7: #ff6644;
+  --line: step; --glow: 0;
+}
+/* Blockbuster ticket-stub masthead */
+html[data-theme="90s"] .masthead {
+  margin-top: 18px; padding: 0 18px; background: #ffd500; color: #0033a0;
+  border: 3px solid #fff; box-shadow: var(--shadow);
+  -webkit-mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+html[data-theme="90s"] .station { color: #0033a0; font-style: italic; }
+html[data-theme="90s"] .station-icon { background: #0033a0; clip-path: polygon(0 20%, 100% 0, 100% 80%, 0 100%); }
+html[data-theme="90s"] .masthead .page-nav a { background: #0033a0; color: #fff; border-color: #0033a0; }
+html[data-theme="90s"] .masthead .page-nav a[aria-current="page"], html[data-theme="90s"] .masthead .page-nav a:hover { background: #fff; color: #0033a0; border-color: #0033a0; }
+html[data-theme="90s"] .connection { color: #0033a0; }
+html[data-theme="90s"] .connection[data-state="live"] { color: #0a6b0a; }
+html[data-theme="90s"] .connection[data-state="stale"] { color: #a35200; }
+html[data-theme="90s"] .connection[data-state="offline"] { color: #b0003a; }
+html[data-theme="90s"] .hero-body::after {
+  background: repeating-linear-gradient(0deg, #00000022 0 1px, transparent 1px 3px);
+}
+html[data-theme="90s"] .channel[aria-pressed="true"] { box-shadow: 4px 4px 0 #000; transform: translate(-1px, -1px); }
+html[data-theme="90s"] .periods button[aria-pressed="true"] { background: var(--accent); }
+
+/* ======================================================================
+   3. CYBERPUNK  (neon on black, corner brackets, glow)
+   ====================================================================== */
+html[data-theme="cyberpunk"] {
+  color-scheme: dark;
+  --bg: radial-gradient(ellipse at 15% 0, #2a0a3c 0, transparent 55%), radial-gradient(ellipse at 90% 100%, #04283a 0, transparent 50%), #07040f;
+  --text: #e6f7ff; --muted: #7fa0b8;
+  --panel: #0d0a1c; --panel-hi: #181035; --pressed: #170f33; --inset: #1b1633;
+  --plot-bg: #06040f; --grid: #1f2a46;
+  --edge: #25305a; --bw: 1px; --radius: 0; --shadow: 0 0 22px #00f0ff22;
+  --accent: #00f0ff; --on-accent: #001418; --warn: #f5e642; --bad: #ff2a6d;
+  --display: "Bahnschrift", "Segoe UI Semibold", "Arial Narrow", "Helvetica Neue", sans-serif; --body: "Consolas", "SF Mono", Menlo, monospace;
+  --fs-body: 15px; --fs-s: 13px; --fs-h2: 14px; --fs-h1: clamp(32px, 6.4vw, 68px); --fs-val: 24px;
+  --h1-case: uppercase; --h1-style: normal; --h1-spacing: .06em;
+  --hero-text: #ffffff; --hero-shadow: 3px 0 #ff2a6d, -3px 0 #00f0ff; --text-glow: 0 0 8px currentColor;
+  --c0: #00f0ff; --c1: #ff2a6d; --c2: #f5e642; --c3: #b967ff; --c4: #05ffa1; --c5: #ff8f3a; --c6: #4d8bff; --c7: #ff6ad5;
+  --line: line; --glow: 10;
+}
+html[data-theme="cyberpunk"] h2, html[data-theme="cyberpunk"] .station, html[data-theme="cyberpunk"] .connection { text-transform: uppercase; letter-spacing: .14em; text-shadow: var(--text-glow); }
+html[data-theme="cyberpunk"] .station { color: var(--accent); }
+html[data-theme="cyberpunk"] .station-icon { background: #ff2a6d; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); box-shadow: 0 0 10px #ff2a6d; }
+html[data-theme="cyberpunk"] .panel, html[data-theme="cyberpunk"] .channel {
+  --b: var(--accent);
+  background-image:
+    linear-gradient(var(--b), var(--b)), linear-gradient(var(--b), var(--b)),
+    linear-gradient(var(--b), var(--b)), linear-gradient(var(--b), var(--b)),
+    linear-gradient(var(--b), var(--b)), linear-gradient(var(--b), var(--b)),
+    linear-gradient(var(--b), var(--b)), linear-gradient(var(--b), var(--b));
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-size: 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px, 16px 2px, 2px 16px;
+  background-repeat: no-repeat;
+}
+html[data-theme="cyberpunk"] .channel { --b: var(--accent); }
+html[data-theme="cyberpunk"] .channel .value, html[data-theme="cyberpunk"] .history h2 { text-shadow: 0 0 10px currentColor; }
+html[data-theme="cyberpunk"] .channel[aria-pressed="true"] { box-shadow: 0 0 14px -2px var(--accent), inset 0 0 18px -8px var(--accent); }
+html[data-theme="cyberpunk"] .periods button[aria-pressed="true"] { box-shadow: 0 0 12px var(--accent); }
+html[data-theme="cyberpunk"] .hero-body::after {
+  background: repeating-linear-gradient(0deg, #00f0ff10 0 1px, transparent 1px 3px);
+}
+html[data-theme="cyberpunk"] .hero h1 span { color: #ff2a6d; }
+
+/* ======================================================================
+   4. FALLOUT  (Pip-Boy phosphor green, 50s atomic-age rounded corners)
+   ====================================================================== */
+html[data-theme="fallout"] {
+  color-scheme: dark;
+  --bg: radial-gradient(ellipse at 50% 40%, #0d2a14 0, #061209 70%, #030a05 100%);
+  --text: #3dff7c; --muted: #36d46a;
+  --panel: #07180c; --panel-hi: #0d2d16; --pressed: #0f3a1c; --inset: #0b2412;
+  --plot-bg: #041008; --grid: #0f4a24;
+  --edge: #1fb352; --bw: 2px; --radius: 14px; --shadow: 0 0 18px #1fff6a1f, inset 0 0 22px #1fff6a12;
+  --accent: #3dff7c; --on-accent: #02140a; --warn: #ffd23d; --bad: #ff6a3d;
+  --display: "Courier New", Courier, monospace; --body: "Courier New", Courier, monospace;
+  --fs-body: 16px; --fs-s: 14px; --fs-h2: 16px; --fs-h1: clamp(32px, 6.2vw, 66px); --fs-val: 24px;
+  --h1-case: uppercase; --h1-style: normal; --h1-spacing: .04em;
+  --hero-text: #3dff7c; --hero-shadow: 0 0 14px #3dff7caa; --text-glow: 0 0 6px #3dff7c88;
+  --c0: #3dff7c; --c1: #ffd23d; --c2: #ff6a3d; --c3: #7dffd4; --c4: #b6ff3d; --c5: #ffa53d; --c6: #5dffa0; --c7: #d6ff9d;
+  --line: line; --glow: 6;
+}
+html[data-theme="fallout"] body { text-shadow: var(--text-glow); }
+html[data-theme="fallout"] body::after {            /* CRT scanlines + vignette over the whole page */
+  content: ""; position: fixed; inset: 0; z-index: 10; pointer-events: none;
+  background: repeating-linear-gradient(0deg, #00000038 0 1px, transparent 1px 3px),
+              radial-gradient(ellipse at center, transparent 60%, #00000099 100%);
+}
+html[data-theme="fallout"] h1, html[data-theme="fallout"] h2, html[data-theme="fallout"] .station, html[data-theme="fallout"] .connection, html[data-theme="fallout"] .channel .value { font-weight: bold; text-transform: uppercase; }
+html[data-theme="fallout"] .station-icon {            /* atom */
+  background: radial-gradient(circle, var(--accent) 0 3px, transparent 4px);
+  border: 2px solid var(--accent); border-radius: 50%; transform: scaleY(.55) rotate(-25deg);
+  box-shadow: 0 0 0 0 transparent;
+}
+html[data-theme="fallout"] .channel[aria-pressed="true"] { background: var(--pressed); box-shadow: 0 0 14px #3dff7c44; }
+html[data-theme="fallout"] .periods button[aria-pressed="true"] { background: var(--accent); }
+html[data-theme="fallout"] .page-nav a, html[data-theme="fallout"] .periods button, html[data-theme="fallout"] .toolbar button { border-radius: 999px; }
+html[data-theme="fallout"] .hero-body::after { background: none; }
+html[data-theme="fallout"] .hero { border-radius: 22px; }
+
+/* ======================================================================
+   5. WINDOWS 95
+   ====================================================================== */
+html[data-theme="win95"] {
+  color-scheme: light;
+  --bg: #008080;
+  --text: #000; --muted: #404040;
+  --panel: #c0c0c0; --panel-hi: #d4d0c8; --pressed: #c0c0c0; --inset: #ffffff;
+  --plot-bg: #ffffff; --grid: #c0c0c0;
+  --edge: #808080; --bw: 0px; --radius: 0; --shadow: none;
+  --accent: #000080; --on-accent: #fff; --warn: #a05a00; --bad: #c00000;
+  --display: Tahoma, "MS Sans Serif", Geneva, Arial, sans-serif; --body: Tahoma, "MS Sans Serif", Geneva, Arial, sans-serif;
+  --fs-body: 14px; --fs-s: 13px; --fs-h2: 14px; --fs-h1: clamp(26px, 4.6vw, 44px); --fs-val: 20px;
+  --h1-case: none; --h1-style: normal; --h1-spacing: 0;
+  --hero-text: #ffffff; --hero-shadow: 2px 2px 0 #000080; --text-glow: none;
+  --c0: #008000; --c1: #0000c0; --c2: #c00000; --c3: #008080; --c4: #800080; --c5: #a05a00; --c6: #004080; --c7: #606060;
+  --line: line; --glow: 0;
+  --bevel-out: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --bevel-in: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+}
+html[data-theme="win95"] .panel, html[data-theme="win95"] .masthead { background: #c0c0c0; box-shadow: var(--bevel-out); padding: 3px; }
+html[data-theme="win95"] .masthead { padding: 6px 8px; min-height: 0; margin-top: 14px; border: 0; }
+html[data-theme="win95"] .titlebar { display: flex; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: bold 13px/18px var(--display); padding: 2px 3px; margin-bottom: 3px; }
+html[data-theme="win95"] .t-btns i { width: 16px; height: 14px; background: #c0c0c0; box-shadow: var(--bevel-out); color: #000; }
+html[data-theme="win95"] .t-btns i:nth-child(3) { margin-left: 2px; }
+html[data-theme="win95"] .t-icon { width: 14px; height: 14px; background: linear-gradient(90deg, #f00 50%, #0a0 50%) top / 100% 50% no-repeat, linear-gradient(90deg, #00f 50%, #fc0 50%) bottom / 100% 50% no-repeat; }
+html[data-theme="win95"] .panel-body { padding: 8px 6px 6px; }
+html[data-theme="win95"] .page-nav a, html[data-theme="win95"] .periods button, html[data-theme="win95"] .toolbar button, html[data-theme="win95"] .channel {
+  border: 0; background: #c0c0c0; color: #000; box-shadow: var(--bevel-out);
+}
+html[data-theme="win95"] .page-nav a:hover, html[data-theme="win95"] .periods button:hover, html[data-theme="win95"] .toolbar button:hover, html[data-theme="win95"] .channel:hover { background: #d4d0c8; color: #000; }
+html[data-theme="win95"] .channel[aria-pressed="true"], html[data-theme="win95"] .periods button[aria-pressed="true"], html[data-theme="win95"] .toolbar button[aria-pressed="true"], html[data-theme="win95"] .page-nav a[aria-current="page"] {
+  background: repeating-conic-gradient(#c0c0c0 0 25%, #fff 0 50%) 0 0 / 2px 2px; box-shadow: var(--bevel-in); color: #000; font-weight: bold;
+}
+html[data-theme="win95"] .channel .meter { height: 14px; background: #fff; box-shadow: var(--bevel-in); }
+html[data-theme="win95"] .channel .meter::-webkit-progress-bar { background: #fff; }
+html[data-theme="win95"] .channel .meter::-webkit-progress-value { background: repeating-linear-gradient(90deg, #000080 0 8px, transparent 8px 10px); }
+html[data-theme="win95"] .channel .meter::-moz-progress-bar { background: repeating-linear-gradient(90deg, #000080 0 8px, transparent 8px 10px); }
+html[data-theme="win95"] .plot-area { background: #fff; border: 0; box-shadow: var(--bevel-in); padding: 2px; }
+html[data-theme="win95"] .hero-body { box-shadow: var(--bevel-in); }
+html[data-theme="win95"] .hero-body::after { background: none; }
+html[data-theme="win95"] .station-icon { background: linear-gradient(90deg, #f00 50%, #0a0 50%) top / 100% 50% no-repeat, linear-gradient(90deg, #00f 50%, #fc0 50%) bottom / 100% 50% no-repeat; }
+html[data-theme="win95"] .connection::before { border-radius: 50%; }
+html[data-theme="win95"] .connection { color: #000; }
+html[data-theme="win95"] .connection[data-state="live"]::before { color: #00a000; }
+html[data-theme="win95"] .connection[data-state="stale"]::before { color: #e0a000; }
+html[data-theme="win95"] .connection[data-state="offline"]::before { color: #e00000; }
+html[data-theme="win95"] .footer, html[data-theme="win95"] .toolbar strong { color: #fff; text-shadow: 1px 1px #000; }
+html[data-theme="win95"] .toolbar { background: transparent; }
+html[data-theme="win95"] .footer { border-top-color: #c0c0c0; }
+html[data-theme="win95"] .footer b { color: #fff; }
+
+/* ======================================================================
+   6. WINDOWS XP  (Luna blue, Bliss hill)
+   ====================================================================== */
+html[data-theme="winxp"] {
+  color-scheme: light;
+  --bg: radial-gradient(ellipse 130% 55% at 25% 108%, #55b02c 0 62%, transparent 63%), radial-gradient(ellipse 120% 50% at 90% 112%, #3a8f1c 0 58%, transparent 59%), linear-gradient(#1c5fd6, #7db4f2 60%, #bcd9fa);
+  --text: #000; --muted: #4c4c4c;
+  --panel: #ece9d8; --panel-hi: #f6f4ea; --pressed: #fff3d4; --inset: #ffffff;
+  --plot-bg: #ffffff; --grid: #d8d4c0;
+  --edge: #003c74; --bw: 1px; --radius: 3px; --shadow: 2px 3px 8px #00000055;
+  --accent: #0a4fd0; --on-accent: #fff; --warn: #b36b00; --bad: #c4290f;
+  --display: Tahoma, Verdana, Geneva, sans-serif; --body: Tahoma, Verdana, Geneva, sans-serif;
+  --fs-body: 14px; --fs-s: 13px; --fs-h2: 14px; --fs-h1: clamp(28px, 5vw, 50px); --fs-val: 20px;
+  --h1-case: none; --h1-style: italic; --h1-spacing: 0;
+  --hero-text: #ffffff; --hero-shadow: 2px 2px 3px #00307a; --text-glow: none;
+  --c0: #1f9a1f; --c1: #1d54d6; --c2: #d0420c; --c3: #0a8f99; --c4: #7a2fb0; --c5: #c27a00; --c6: #2b6fb8; --c7: #666666;
+  --line: line; --glow: 0;
+}
+html[data-theme="winxp"] .panel {
+  background: #ece9d8; border: 3px solid #0831d9; border-top: 0; border-radius: 9px 9px 3px 3px; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+html[data-theme="winxp"] .titlebar {
+  display: flex; margin: 0 -3px 0; padding: 4px 6px 4px 8px; color: #fff; font: bold 13px/20px var(--display); text-shadow: 1px 1px #0a1f66;
+  background: linear-gradient(#0997ff 0, #0053ee 9%, #0050ee 40%, #0066ff 85%, #0050d8 94%, #003dd7);
+  border-radius: 8px 8px 0 0;
+}
+html[data-theme="winxp"] .t-icon { width: 16px; height: 16px; border-radius: 3px; background: linear-gradient(135deg, #ff6a3d 25%, #7ccb3a 25% 50%, #3d8bff 50% 75%, #ffd23d 75%); }
+html[data-theme="winxp"] .t-btns { gap: 2px; }
+html[data-theme="winxp"] .t-btns i { width: 21px; height: 21px; border: 1px solid #fff; border-radius: 4px; background: linear-gradient(135deg, #5a95ff, #1c56d8); color: #fff; font-size: 12px; }
+html[data-theme="winxp"] .t-btns i:nth-child(3) { background: linear-gradient(135deg, #ee8a6a, #c8381a); }
+html[data-theme="winxp"] .panel-body { padding: 12px; }
+html[data-theme="winxp"] .hero-body { margin: 0; }
+html[data-theme="winxp"] .hero-body::after { background: none; }
+html[data-theme="winxp"] .masthead {
+  margin-top: 14px; padding: 4px 12px; border: 0; border-radius: 6px; min-height: 44px;
+  background: linear-gradient(#3168d5, #2456c8 12%, #245edb 88%, #1941a5); color: #fff;
+  box-shadow: var(--shadow);
+}
+html[data-theme="winxp"] .station { color: #fff; text-shadow: 1px 1px #0a1f66; font-style: italic; }
+html[data-theme="winxp"] .station-icon { border-radius: 50%; background: linear-gradient(135deg, #5fcf3a, #2b9a14); box-shadow: inset 0 0 0 1px #fff8; }
+html[data-theme="winxp"] .connection { color: #fff; }
+html[data-theme="winxp"] .connection[data-state="live"] { color: #b8ff9d; }
+html[data-theme="winxp"] .connection[data-state="stale"] { color: #ffe58a; }
+html[data-theme="winxp"] .connection[data-state="offline"] { color: #ffb4a3; }
+html[data-theme="winxp"] .page-nav a, html[data-theme="winxp"] .periods button, html[data-theme="winxp"] .toolbar button {
+  border: 1px solid #003c74; border-radius: 3px; background: linear-gradient(#fff, #ece9d8 85%, #d6d0c0); color: #000;
+}
+html[data-theme="winxp"] .page-nav a:hover, html[data-theme="winxp"] .periods button:hover, html[data-theme="winxp"] .toolbar button:hover { background: linear-gradient(#fff, #fff3d4 85%, #fbd37a); border-color: #e5a02b; color: #000; }
+html[data-theme="winxp"] .masthead .page-nav a[aria-current="page"], html[data-theme="winxp"] .periods button[aria-pressed="true"], html[data-theme="winxp"] .toolbar button[aria-pressed="true"] {
+  background: linear-gradient(#e5e0c8, #f3f0e0); border-color: #003c74; box-shadow: inset 0 0 0 2px #f9a53b; color: #000; font-weight: bold;
+}
+html[data-theme="winxp"] .channel { border: 1px solid #aca899; border-radius: 4px; background: #fff; }
+html[data-theme="winxp"] .channel:hover { background: #f6f4ea; }
+html[data-theme="winxp"] .channel[aria-pressed="true"] { border: 1px solid #003c74; background: #fff3d4; box-shadow: inset 0 0 0 2px #f9a53b; }
+html[data-theme="winxp"] .channel .meter { height: 13px; border: 1px solid #7f9db9; border-radius: 3px; background: #fff; overflow: hidden; }
+html[data-theme="winxp"] .channel .meter::-webkit-progress-bar { background: #fff; }
+html[data-theme="winxp"] .channel .meter::-webkit-progress-value { background: repeating-linear-gradient(90deg, #2fd02f 0 7px, transparent 7px 9px); }
+html[data-theme="winxp"] .channel .meter::-moz-progress-bar { background: repeating-linear-gradient(90deg, #2fd02f 0 7px, transparent 7px 9px); }
+html[data-theme="winxp"] .plot-area { border: 1px solid #7f9db9; }
+html[data-theme="winxp"] .toolbar strong, html[data-theme="winxp"] .footer, html[data-theme="winxp"] .footer b { color: #fff; text-shadow: 1px 1px 2px #00307a; }
+html[data-theme="winxp"] .footer { border-top-color: #ffffff66; }
+
+/* Window themes: the title bar already names the panel, so drop the duplicate heading. */
+html[data-theme="win95"] .section-heading h2, html[data-theme="winxp"] .section-heading h2 { display: none; }
+html[data-theme="win95"] .section-heading, html[data-theme="winxp"] .section-heading { justify-content: flex-end; }
+/* Small hero subtitle: keep effects off so it stays legible. */
+html[data-theme="90s"] .hero p, html[data-theme="cyberpunk"] .hero p { text-shadow: 1px 1px 0 #000; }

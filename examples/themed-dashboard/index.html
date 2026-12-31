@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="8bit">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Framework | Air Quality demo</title>
+  <link rel="stylesheet" href="./themes.css">
+  <link rel="stylesheet" href="./dashboard.css">
+  <script src="./dashboard.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="station"><span class="station-icon" aria-hidden="true"></span> WEATHER STATION</div>
+      <nav class="page-nav" aria-label="Pages">
+        <a href="./index.html" aria-current="page">Dashboard</a>
+        <a href="#channels-title">Channels</a>
+      </nav>
+      <div id="connection" class="connection" role="status">CONNECTING</div>
+    </header>
+
+    <div class="toolbar" aria-label="Demo controls">
+      <div class="toolbar-group" id="themes" role="group" aria-label="Theme"><strong>Theme</strong></div>
+      <div class="toolbar-group" id="states" role="group" aria-label="Simulated readings state">
+        <strong>Readings</strong>
+        <button type="button" data-state="fresh" aria-pressed="true">Current</button>
+        <button type="button" data-state="stale" aria-pressed="false">Stale</button>
+        <button type="button" data-state="offline" aria-pressed="false">Offline</button>
+      </div>
+    </div>
+
+    <section class="panel hero" aria-labelledby="title">
+      <div class="titlebar"><span class="t-icon"></span><span class="t-text">Air Quality - Sensor Monitor</span><span class="t-btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="hero-body">
+        <canvas id="landscape" width="176" height="68" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <h1 id="title">AIR<br>QUALITY<span>.</span></h1>
+          <p>Eight-channel sensor monitor</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="channels-title">
+      <div class="titlebar"><span class="t-icon"></span><span class="t-text">Sensor Channels</span><span class="t-btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="panel-body">
+        <div class="section-heading">
+          <h2 id="channels-title">SENSOR CHANNELS</h2>
+          <span>RAW ADC · 0–1023</span>
+        </div>
+        <div id="channels" class="channels" aria-label="Choose a sensor to chart"></div>
+      </div>
+    </section>
+
+    <section class="panel history" aria-labelledby="history-title">
+      <div class="titlebar"><span class="t-icon"></span><span class="t-text">History</span><span class="t-btns" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="panel-body">
+        <header class="history-header">
+          <div>
+            <div id="history-pin" class="history-pin">A0 / S0</div>
+            <h2 id="history-title">HISTORY</h2>
+          </div>
+          <div id="periods" class="periods" role="group" aria-label="History period">
+            <button type="button" data-window="1h" aria-pressed="false">1H</button>
+            <button type="button" data-window="6h" aria-pressed="true">6H</button>
+            <button type="button" data-window="24h" aria-pressed="false">24H</button>
+          </div>
+        </header>
+        <div class="plot-area">
+          <canvas id="plot" role="img" aria-label="Sensor history chart"></canvas>
+          <p id="empty">Waiting for readings…</p>
+        </div>
+        <div class="chart-footer">
+          <div class="statistics">
+            <span>LOW <b id="low">–</b></span>
+            <span>HIGH <b id="high">–</b></span>
+            <span>AVG <b id="average">–</b></span>
+          </div>
+          <span id="sample-count"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span id="updated">Last sample · —</span>
+      <span>Simulated readings · Theme: <b id="theme-name"></b></span>
+    </footer>
+  </main>
+</body>
+</html>
